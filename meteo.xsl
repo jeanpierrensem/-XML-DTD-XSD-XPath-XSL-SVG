@@ -12,9 +12,9 @@
               </head>
               <body>
                   <h1> Liste de Mesures</h1>
-                    <xsl:for-each select="mesure">
+                  <xsl:for-each select="mesure[@date='2006-01-01']">
                         <ul>
-                            <li> Date de la Mesure <xsl:value-of select="@date"/></li>
+                            <li> Température à la date :  <xsl:value-of select="@date"/></li>
                         </ul>
                         
                         <table border="1" width="90%">
@@ -40,6 +40,10 @@
                                 <tr> 
                                     <td> <b>Température moyenne </b></td>
                                     <td> <b><xsl:value-of select="avg(ville/@temperature)"/></b> </td>
+                                </tr>
+                                <tr>
+                                    <td> nombre de ville </td>
+                                    <td> <xsl:value-of select="count(ville)"/></td>
                                 </tr>
                                
                          
